@@ -1,0 +1,20 @@
+digraph Model {
+ graph [bgcolor="#ffffff",rankdir=TB,pad=.18,ranksep=.34,nodesep=.25,bgcolor=white];
+ node [shape=box,style="rounded,filled",color="#52758a",fillcolor="#f1f6f9",fontname="DejaVu Sans",fontsize=12,margin=".13,.08"];
+ edge [color="#647785",arrowsize=.65,penwidth=1.1];
+ x [label="10-second 12-lead ECG\n100 Hz, physical units",fillcolor="#d9e9f1"];
+ r [label="II, V1 and V5\n60 rhythm descriptors"];
+ m [label="All 12 leads\n348 temporal and spectral descriptors"];
+ q [label="Agreement gate q\nlead coverage, count and RR ranges",fillcolor="#e4efdf",color="#607955"];
+ R [label="Rhythm forest\n160 trees"];
+ M [label="Morphology forest\n160 trees"];
+ E [label="Early-fusion booster\n408 descriptors"];
+ pool [label="Pool three clipped logits\nweights: (1 − λ)q, λ, (1 − λ)(1 − q)",fillcolor="#e4efdf",color="#607955"];
+ score [label="Raw score\nAP and AUROC"];
+ prob [label="Source-fitted probability map\nand frozen operating threshold"];
+ x -> r; x -> m;
+ r -> R; r -> q; r -> E; m -> E; m -> M;
+ R -> pool; q -> pool; E -> pool; M -> pool;
+ pool -> score; pool -> prob;
+ {rank=same; r;m;} {rank=same; R;q;E;M;} {rank=same; score;prob;}
+}

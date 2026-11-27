@@ -6,6 +6,8 @@ The implementation derives rhythm and morphology features from ten-second 12-lea
 
 ## Reproduce the study
 
+The repository contains the study source code. Reproducing the published patient splits requires the cohort files supplied separately with the authors’ study package. From the package’s `code/` directory, copy `manifests/` and `historical_evidence/` into the repository root. For the optional two-checkpoint replay, copy the contents of the package’s `waveform_controls/` directory into the directory of the same name. For notebook reference comparisons, copy the package’s `results/` directory to a separate location and set `BRAMARA_REFERENCE` to its absolute path. An author with the complete package can also run the notebook or scripts directly in its `code/` directory, using a fresh output directory for each fit.
+
 Run the commands below from the repository root with Python 3.12. The study used CPU PyTorch 2.5.1. See [requirements.md](requirements.md) for the environment and data attribution. Acquisition verifies the source recordings against official release hashes.
 
 ```bash
@@ -31,9 +33,9 @@ For a second independent run, give the commands a new output path and compare it
 
 ## Notebook and released deep-model comparison
 
-[ECG_Experiments_Executed.ipynb](ECG_Experiments_Executed.ipynb) contains the executed training and evaluation cells, result tables and figures. It also supports a fresh replay in a temporary output directory. On a fresh checkout, its final cell compares the four newly generated evaluation tables to the reference CSVs in `reference_metrics/`. Supply existing data directories using `BRAMARA_PTB` and `BRAMARA_EXTERNAL` if desired.
+[ECG_Experiments.ipynb](ECG_Experiments.ipynb) runs the training and evaluation cells and generates result tables and figures in a temporary output directory. Its final cell can compare the four evaluation tables with the separate study reference run. Supply existing data directories using `BRAMARA_PTB` and `BRAMARA_EXTERNAL` if desired.
 
-For the supplementary evaluation of the published Ribeiro residual network, complete the primary study commands first and follow [the separate TensorFlow setup and evaluation instructions](published_ribeiro/README.md). The upstream weights and reference ECGs are acquired from their original sources. The [waveform-controls directory](waveform_controls/README.md) contains the two study control checkpoints and training instructions.
+For the supplementary evaluation of the published Ribeiro residual network, complete the primary study commands first and follow [the separate TensorFlow setup and evaluation instructions](published_ribeiro/README.md). The upstream weights and reference ECGs are acquired from their original sources. The [waveform-controls directory](waveform_controls/README.md) contains the training code and checkpoint replay instructions.
 
 ## Data and interpretation
 

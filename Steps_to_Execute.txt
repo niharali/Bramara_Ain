@@ -1,0 +1,25 @@
+The repository contains the study source code. Reproducing the published patient splits requires the cohort files supplied separately with the authors’ study package. From the package’s `code/` directory, copy `manifests/` and `historical_evidence/` into the repository root. For the optional two-checkpoint replay, copy the contents of the package’s `waveform_controls/` directory into the directory of the same name. For notebook reference comparisons, copy the package’s `results/` directory to a separate location and set `BRAMARA_REFERENCE` to its absolute path. An author with the complete package can also run the notebook or scripts directly in its `code/` directory, using a fresh output directory for each fit.
+
+Run the commands below from the repository root with Python 3.12. The study used CPU PyTorch 2.5.1. See [requirements.md](requirements.md) for the environment and data attribution. Acquisition verifies the source recordings against official release hashes.
+
+python -m pip install -r requirements.txt
+python acquire.py data/ptb-xl development
+python acquire.py data/ptb-xl confirmation
+python acquire_external.py data/ecg-arrhythmia
+python run.py fit --ptb data/ptb-xl --out results
+python run.py internal --ptb data/ptb-xl --out results
+python run.py external --ptb data/ptb-xl --external data/ecg-arrhythmia --out results
+python variants.py --ptb data/ptb-xl --external data/ecg-arrhythmia --out results
+python ablation_contrasts.py --out results
+python figures.py --results results --out results/figures
+python multirhythm.py fit --ptb data/ptb-xl --primary results --out results/multirhythm
+python multirhythm.py internal --ptb data/ptb-xl --primary results --out results/multirhythm
+python multirhythm.py external --ptb data/ptb-xl --external data/ecg-arrhythmia --primary results --out results/multirhythm
+python score_waveform_controls.py data/ptb-xl data/ecg-arrhythmia --results results
+python paper_diagnostics.py --results results --figures results/figures
+python verify.py --out results
+
+For a second independent run, give the commands a new output path and compare it with the first using `python compare_runs.py SECOND_RUN --reference results`. The primary fit protects a previously fitted and locked result directory.
+
+
+For the optional published residual-network replay, follow published_ribeiro/README.md.
